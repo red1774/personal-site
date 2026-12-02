@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --film-ink: #0d2130;
+  --film-secondary: #1e3b50;
+  --film-muted: #3d5d74;
+}
+
+@theme inline {
+  --color-foreground: var(--film-ink);
+  --font-sans: var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-editorial-serif), "Songti SC", "STSong",
+    "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, "SF Mono",
+    Menlo, monospace;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: #bdd4e3;
+  color: var(--film-ink);
+  font-family: var(--font-sans);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* 35mm Silver-Halide Film Grain */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Hide native cursor on desktop fine-pointer devices when custom cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-ready,
+  html.custom-cursor-ready *,
+  html.custom-cursor-ready *::before,
+  html.custom-cursor-ready *::after {
+    cursor: none !important;
+  }
+}
